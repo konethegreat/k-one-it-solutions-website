@@ -448,6 +448,23 @@ test('/ and /about/ list only public-repo-backed skills and stack', { skip: dist
   }
 });
 
+test('/about/ shows verified availability, credentials and languages from src/data/about.ts', { skip: distSkip }, () => {
+  requireDist();
+  const aboutHtml = readFileSync(pageFile('/about/'), 'utf8');
+  const bodyBeforeFooter = aboutHtml.slice(0, aboutHtml.indexOf('<footer'));
+  for (const expected of [
+    'Open to select work',
+    'Diploma in Information Technology (NQF 6)',
+    'IBM Full Stack Software Developer Professional Certificate',
+    'Tshivenda',
+    'Northern Sotho',
+    'Johannesburg, South Africa',
+  ]) {
+    assert.ok(bodyBeforeFooter.includes(expected), `/about/ missing expected detail: ${expected}`);
+  }
+  assert.ok(!bodyBeforeFooter.includes('Available for new work'), '/about/ still shows stale availability');
+});
+
 test('/about/ timeline matches portfolio and profile sources', { skip: distSkip }, () => {
   requireDist();
   const aboutHtml = readFileSync(pageFile('/about/'), 'utf8');
@@ -464,4 +481,39 @@ test('/about/ timeline matches portfolio and profile sources', { skip: distSkip 
   for (const removed of ['Mademe ICT', 'Jun to Oct 2026']) {
     assert.ok(!aboutHtml.includes(removed), `/about/ still contains unverified timeline text: ${removed}`);
   }
+});
+
+test('/services/ and service detail pages contain only public-repo-backed capabilities and stack', { skip: distSkip }, () => {
+  requireDist();
+  const routes = ['/services/', ...serviceSlugs().map((slug) => `/services/${slug}/`)];
+  const unsupported = [
+    'n8n',
+    'Neo4j',
+    'Voyage AI',
+    'knowledge graphs',
+    'Spring Boot',
+    'React Native',
+    'GraphQL',
+    'ECS Fargate',
+    'CloudFront',
+    'Terraform',
+    'CloudFormation',
+    'Secret scanning',
+    'SBOM',
+    'nginx',
+    'LM Studio',
+    'fine-tuning',
+    'MFA',
+    'Jest',
+  ];
+  for (const route of routes) {
+    const html = readFileSync(pageFile(route), 'utf8');
+    for (const term of unsupported) {
+      assert.ok(!html.includes(term), `${route} still contains unsupported service claim: ${term}`);
+    }
+  }
+  const cloudHtml = readFileSync(pageFile('/services/cloud-devops/'), 'utf8');
+  assert.ok(cloudHtml.includes('Cloudflare Workers'), '/services/cloud-devops/ missing Cloudflare Workers');
+  const webHtml = readFileSync(pageFile('/services/web-mobile/'), 'utf8');
+  assert.ok(webHtml.includes('Tauri'), '/services/web-mobile/ missing Tauri');
 });
