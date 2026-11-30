@@ -5,7 +5,7 @@ export const site = {
   name: 'K-ONE IT SOLUTIONS',
   tagline: 'Your vision, our code.',
   description:
-    'K-ONE IT SOLUTIONS is an independent software studio in Johannesburg building AI systems, web and mobile apps, and cloud infrastructure that are auditable, cost-capped and built to last.',
+    'K-ONE IT SOLUTIONS company website: an independent software studio in Johannesburg building AI systems, web and mobile apps, and cloud infrastructure. Astro + Tailwind, hosted free on Cloudflare.',
   founder: 'Kone Tshivhinda',
   location: 'Johannesburg, South Africa',
   locale: 'en_ZA',
