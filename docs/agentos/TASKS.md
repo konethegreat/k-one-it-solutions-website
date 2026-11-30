@@ -51,5 +51,5 @@ How to use this list:
 
 ## Phase 5: Docs match the code
 
-- [ ] Update `README.md` so the "What the site covers", "Project layout" (including `tests/`), "Where to change things" and "Work, dossiers and live links" sections match the code after Phases 1 to 4: the live products list, home dossier cards, stack list and AgentOS Studio release now live in `src/data/` and `scripts/sync-repos.mjs`. Verify: every path and command named in `README.md` exists and runs, and the build and all tests pass.
+- [x] Update `README.md` so the "What the site covers", "Project layout" (including `tests/`), "Where to change things" and "Work, dossiers and live links" sections match the code after Phases 1 to 4: the live products list, home dossier cards, stack list and AgentOS Studio release now live in `src/data/` and `scripts/sync-repos.mjs`. Verify: every path and command named in `README.md` exists and runs, and the build and all tests pass.
 - [ ] Depends on the previous task. Check the "Technical briefs" section of `README.md` against `public/briefs/` and `src/pages/briefs/[slug].astro`: the five slugs, the regeneration command and the two-page rule. Confirm every box above is ticked for merged work and `docs/agentos/REPORT.md` has one line per merged pull request. Verify: build and all tests pass.

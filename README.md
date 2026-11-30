@@ -17,9 +17,9 @@ An independent software studio in Johannesburg, South Africa, building AI system
 
 | Page | Purpose |
 | --- | --- |
-| Home | Who we are, the live proof, services at a glance, featured work |
-| Services | Six service lines, the four working rules and the four-step process |
-| Work | Five evidence dossiers, the live products, and every public repository, searchable and filterable with honest status labels |
+| Home | Who we are, the live proof, working stack marquee, services at a glance, four featured dossier cards and live deployments |
+| Services | Six service tracks (with `/services/<slug>/` detail pages), three engagement models, the four-step process and the full stack |
+| Work | Five evidence dossiers, the live products band, and every public repository, searchable and filterable with honest status labels |
 | About | The founder, working principles, timeline, current builds, skills and credentials |
 | Contact | Direct lines, what happens next and an enquiry form |
 | Privacy | Plain-language notice (no cookies, no analytics, no ad scripts) |
@@ -27,12 +27,12 @@ An independent software studio in Johannesburg, South Africa, building AI system
 
 ### Services
 
-1. AI agents and workflow automation
-2. RAG and document intelligence
-3. Web and mobile applications
-4. Cloud, DevOps and CI/CD
-5. Local and sovereign AI
-6. QA, testing and technical support
+1. AI agents & workflow automation
+2. RAG & document intelligence
+3. Web & mobile applications
+4. Cloud, DevOps & CI/CD
+5. Local & sovereign AI
+6. QA, testing & technical support
 
 ## Tech stack
 
@@ -55,15 +55,21 @@ No PHP, no database, no server code. The site builds to plain files in `dist/`.
 │   ├── briefs/             generated A4 technical brief PDFs
 │   └── ...                 favicons, social image, web manifest, Cloudflare _headers
 ├── scripts/
-│   └── sync-repos.mjs      refreshes the public repository snapshot at build time
+│   └── sync-repos.mjs      refreshes src/data/repos.json and AgentOS Studio latestRelease
 ├── src/
 │   ├── assets/             logo, portrait and dossier screenshots, optimised by Astro
 │   ├── components/         header, footer, circular nav, cards, explorer, diagrams
 │   ├── data/               content, services, dossiers, projects, about, repos.json
 │   ├── layouts/Base.astro  SEO tags, theme script, page shell
-│   ├── pages/              home, services, work, briefs, about, contact, privacy, 404
+│   ├── pages/              home, services, work, briefs, about, contact, privacy, robots.txt, 404
 │   ├── styles/global.css   design tokens and shared classes
 │   └── config.ts           company details, contact info and links
+├── tests/
+│   ├── build-output.test.mjs       checks built HTML in dist/ against src/data/ and src/config.ts
+│   ├── build-output-guard.test.mjs checks that missing dist/ skips locally and fails in CI
+│   ├── config-links.test.mjs       checks that every entry in links is an https:// URL
+│   ├── repos-snapshot.test.mjs     checks src/data/repos.json shape, order and latestRelease
+│   └── sync-repos.test.mjs         tests toSnapshot, toRelease and sync() with mocked responses
 ├── astro.config.mjs
 ├── wrangler.jsonc          Cloudflare deployment configuration
 └── .github/workflows/ci.yml
@@ -86,20 +92,20 @@ npm test           # content tests in tests/ (node:test, no extra dependencies)
 | To change | Edit |
 | --- | --- |
 | Phone, email, links, company details | `src/config.ts` |
-| Services and process | `src/data/services.ts` and `src/data/content.ts` |
-| Dossier copy, screenshots and PDF content, and the home page dossier cards (each card's copy, accent and screenshot in the dossier's optional `homeCard` field, shown in `homeCard.index` order) | `src/data/dossiers.ts` and `src/components/diagrams/` |
+| Services, engagements and process | `src/data/services.ts` and `src/data/content.ts` |
+| Dossier copy, screenshots and PDF content, plus home page dossier cards (`homeCard` field, ordered by `homeCard.index`) and the dossier count on `/` and `/about/` | `src/data/dossiers.ts` and `src/components/diagrams/` |
 | About intro, principles, timeline, credentials | `src/data/about.ts` and `src/data/content.ts` |
 | "Working stack" marquee on `/` (items in display order) | `stack` in `src/data/content.ts`, next to `skillGroups` |
-| Project titles, summaries, categories and featured projects | `src/data/projects.ts` |
-| Live products band on `/work/`, "Live right now" list on `/` and "Live work" list in the footer (name, link and each surface's own copy in its `work`, `home` or `footer` field; the home "live deployments" figure is the number of entries) | `liveProducts` in `src/data/projects.ts`, links in `src/config.ts` |
+| Project titles, summaries, categories, featured projects and `agentosStudioTag` | `src/data/projects.ts` |
+| Live products band on `/work/`, "Live right now" list on `/` and "Live work" list in the footer (name, link and each surface's own copy in its `work`, `home` or `footer` field; the home "live deployments" figure is `liveProducts.length`) | `liveProducts` in `src/data/projects.ts`, links in `src/config.ts` |
 | Colours, fonts, spacing | `src/styles/global.css` |
 | Public site address (sitemap, canonical links, social image) | `SITE_URL` in `astro.config.mjs`, or the `SITE_URL` environment variable at build time |
 
 ### Work, dossiers and live links
 
-The Work page leads with five dossiers: AgentOS Studio, Vigil, SA-JAS, ClearCut and TimeLex. Each has its own page with screenshots, architecture, decisions and an honest status. Below the dossiers is the live products band and the searchable archive of every public repository.
+The Work page leads with five dossiers: AgentOS Studio, Vigil, SA-JAS, ClearCut and TimeLex. Each has its own page with screenshots, architecture, decisions and an honest status. Four of them (`homeDossiers` in `src/data/dossiers.ts`: SA-JAS, ClearCut, Vigil and TimeLex) also render the featured dossier cards on `/`, while the "technical dossiers" figure on `/` and the dossier count on `/about/` both read `dossiers.length`. Below the dossiers on `/work/` is the live products band (driven by `liveProducts` in `src/data/projects.ts`, which also feeds "Live right now" on `/` and "Live work" in the footer) and the searchable archive of every public repository.
 
-`npm run build` first runs `scripts/sync-repos.mjs`, which reads the public repositories of the GitHub profile and updates `src/data/repos.json`. It also fetches the latest release of `konethegreat/agentos-studio` from `/repos/konethegreat/agentos-studio/releases/latest` and stores `latestRelease` (`tag`, `name`, `publishedAt`, `url`) on the `agentos-studio` entry. If GitHub is unreachable or rate-limited, the committed snapshot and `latestRelease` value are kept and the build continues. Only public repositories are ever listed. The filter, field selection and sort live in the exported pure function `toSnapshot(apiRepos)`, which `tests/sync-repos.test.mjs` covers with a fixture (along with mocked `sync()` tests for `latestRelease` success and failure); the fetch and write run only when the script is executed directly, so importing it never calls GitHub. A new public repository appears in the archive automatically; add an entry to `curated` in `src/data/projects.ts` to give it a title, summary, category, `status`, `liveUrl` and `highlights`.
+`npm run build` first runs `scripts/sync-repos.mjs` (also available as `npm run sync:repos`), which reads the public repositories of the `konethegreat` GitHub profile and updates `src/data/repos.json`. It also fetches the latest release of `konethegreat/agentos-studio` from `/repos/konethegreat/agentos-studio/releases/latest`, maps `{ tag, name, publishedAt, url }` with `toRelease(apiRelease)`, and stores `latestRelease` on the `agentos-studio` entry. `src/data/projects.ts` exports `agentosStudioTag` from that field so `src/data/projects.ts` and `src/data/dossiers.ts` always display the synced release without a hard-coded version string. If GitHub is unreachable or rate-limited (or `GITHUB_API_BASE` is pointed at an unreachable local address for offline builds), the committed snapshot and `latestRelease` value are kept and the build continues. Only public repositories are ever listed. The filter, field selection and sort live in `toSnapshot(apiRepos)`, which `tests/sync-repos.test.mjs` covers with a fixture alongside `toRelease(apiRelease)` and mocked `sync()` tests for `latestRelease` success and failure; the fetch and write run only when the script is executed directly, so importing it never calls GitHub. A new public repository appears in the archive automatically; add an entry to `curated` in `src/data/projects.ts` to give it a title, summary, category, `status`, `liveUrl`, `tech` and `highlights`.
 
 ### Technical briefs
 
