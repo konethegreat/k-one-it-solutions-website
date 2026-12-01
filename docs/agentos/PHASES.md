@@ -33,3 +33,9 @@ Done when: each of those files has been reviewed in its own pull request that li
 After the data moves and content updates, the README tables ("What the site covers", "Where to change things", "Work, dossiers and live links") and the project layout drift from the code. Bring the Markdown back in line and keep `docs/agentos/` current.
 
 Done when: every path, command and data file named in `README.md` exists and does what the README says, `docs/agentos/TASKS.md` has every finished task ticked, and `docs/agentos/REPORT.md` has one line per merged pull request.
+
+## Phase 6: Maintenance
+
+State found on 2026-12-01: Phases 1 through 5 are complete, CI on `main` is green, and there are no open GitHub issues. Checking `gh repo list konethegreat` and `gh release list -R konethegreat/agentos-studio` against `src/data/repos.json` shows drift: `src/data/repos.json` holds 28 repositories with `agentos-studio` `latestRelease.tag` at `v2.5.0` (2026-11-23), whereas GitHub now lists 29 public repositories (adding `agentos-artifacts-livetest`) and `agentos-studio` `v2.8.0` (2026-11-30) as Latest. In addition, `tests/config-links.test.mjs` documents a `site.description` check in its header comment without asserting it, and `.github/workflows/ci.yml` uses floating action tags (`@v7`) rather than pinned commit SHAs. This phase keeps the snapshot, brief PDFs, tests, CI workflow and docs current without changing design, layout, components, styles, dependencies or credit.
+
+Done when: `src/data/repos.json` and `public/briefs/agentos-studio.pdf` match the live `konethegreat` public repositories and latest `agentos-studio` release, `tests/config-links.test.mjs` asserts `site` credit and description fields, `.github/workflows/ci.yml` action pinning is audited, and `npm run build` plus `npm test` pass.
