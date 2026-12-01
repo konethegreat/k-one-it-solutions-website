@@ -1,5 +1,14 @@
 [
   {
+    "name": "agentos-artifacts-livetest",
+    "description": "AgentOS Studio artifacts gallery",
+    "language": "JavaScript",
+    "topics": [],
+    "homepage": null,
+    "fork": false,
+    "license": null
+  },
+  {
     "name": "agentos-studio",
     "description": "Stop copy-pasting prompts between terminals and IDEs. 1-click bootstrapper and live control plane for Hermes, Claude Code, Qoder, Antigravity, Obsidian and Notion, with a native Rust MCP bus.",
     "language": "Rust",
@@ -17,10 +26,10 @@
     "fork": false,
     "license": "MIT",
     "latestRelease": {
-      "tag": "v2.5.0",
-      "name": "AgentOS Studio v2.5.0",
-      "publishedAt": "2026-11-23T14:32:45Z",
-      "url": "https://github.com/konethegreat/agentos-studio/releases/tag/v2.5.0"
+      "tag": "v2.8.0",
+      "name": "AgentOS Studio v2.8.0",
+      "publishedAt": "2026-11-30T18:45:55Z",
+      "url": "https://github.com/konethegreat/agentos-studio/releases/tag/v2.8.0"
     }
   },
   {
