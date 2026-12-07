@@ -404,6 +404,26 @@ test('the Vigil dossier, brief and /work/ show the facts checked against the Vig
   }
 });
 
+test('the TimeLex dossier, brief and /work/ show the facts checked against the TimeLex README and ADRs', { skip: distSkip }, () => {
+  requireDist();
+  for (const route of ['/work/', '/work/timelex/', '/briefs/timelex/']) {
+    const html = readFileSync(pageFile(route), 'utf8');
+    for (const expected of ['Pre-alpha, version 0.1.0', '12 services specified', 'Apache-2.0']) {
+      assert.ok(html.includes(expected), `${route} missing ${expected}`);
+    }
+  }
+});
+
+test('all five brief PDFs exist in dist/briefs/ and start with %PDF-', { skip: distSkip }, () => {
+  requireDist();
+  for (const slug of DOSSIERS) {
+    const file = join(DIST, 'briefs', `${slug}.pdf`);
+    assert.ok(existsSync(file), `dist/briefs/${slug}.pdf is missing`);
+    const header = readFileSync(file).subarray(0, 5).toString('ascii');
+    assert.equal(header, '%PDF-', `dist/briefs/${slug}.pdf does not start with %PDF-`);
+  }
+});
+
 test('/work/ shows verified curated project summaries and highlights', { skip: distSkip }, () => {
   requireDist();
   const workHtml = readFileSync(pageFile('/work/'), 'utf8');
