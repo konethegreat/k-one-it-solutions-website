@@ -58,6 +58,8 @@ test('agentos-studio entry includes a valid latestRelease object', () => {
   assert.ok(release.tag.length > 0, 'latestRelease.tag must not be empty');
   assert.equal(typeof release.name, 'string', 'latestRelease.name must be a string');
   assert.equal(typeof release.url, 'string', 'latestRelease.url must be a string');
+  assert.ok(release.url.startsWith('https://'), 'latestRelease.url must start with https://');
+  assert.ok(release.url.endsWith(release.tag), `latestRelease.url must end with latestRelease.tag (${release.tag})`);
   assert.equal(typeof release.publishedAt, 'string', 'latestRelease.publishedAt must be a string');
   assert.match(release.publishedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/, 'latestRelease.publishedAt must be an ISO date string');
   assert.ok(!Number.isNaN(Date.parse(release.publishedAt)), 'latestRelease.publishedAt must parse as a valid date');
