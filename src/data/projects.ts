@@ -115,7 +115,7 @@ const curated: Record<string, Curated> = {
     status: 'public',
     featured: 5,
     tech: ['Rust', 'Python', 'TypeScript', 'PostgreSQL', 'MCP'],
-    highlights: ['Pre-alpha', 'Apache-2.0', 'Designed in the open'],
+    highlights: ['Pre-alpha, version 0.1.0', '12 services specified', 'Apache-2.0'],
   },
   'ui-vault': {
     title: 'UI Vault',
