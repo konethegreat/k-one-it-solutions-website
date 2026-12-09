@@ -17,7 +17,7 @@ An independent software studio in Johannesburg, South Africa, building AI system
 
 | Page | Purpose |
 | --- | --- |
-| Home | The interactive scan-head hero, who we are, the live proof, working stack marquee, services at a glance, four featured dossier cards and live deployments |
+| Home | The glass circuit-head hero (the same render as the org README), who we are, the live proof, working stack marquee, services at a glance, four featured dossier cards and live deployments |
 | Services | Six service tracks (with `/services/<slug>/` detail pages), three engagement models, the four-step process and the full stack |
 | Work | Five evidence dossiers, the live products band, and every public repository, searchable and filterable with honest status labels |
 | About | The founder, working principles, timeline, current builds, skills and credentials |
@@ -39,7 +39,6 @@ An independent software studio in Johannesburg, South Africa, building AI system
 - [Astro](https://astro.build) 7, static output, with React islands where the page needs interactivity
 - [Tailwind CSS](https://tailwindcss.com) v4 with CSS-variable theme tokens
 - [Framer Motion](https://www.framer.com/motion/) for the stat ticker and circular navigation (all respect reduced-motion settings)
-- [three.js](https://threejs.org) for the home hero scan head, loaded lazily inside its own chunk so other pages never download it
 - Light theme by default with a dark-mode toggle that remembers the choice
 - Self-hosted fonts (Inter Variable, Instrument Serif and its italic, JetBrains Mono), no third-party requests
 - [Sharp](https://sharp.pixelplumbing.com/) optimises screenshots and the portrait at build time
@@ -59,7 +58,7 @@ No PHP, no database, no server code. The site builds to plain files in `dist/`.
 │   └── sync-repos.mjs      refreshes src/data/repos.json and AgentOS Studio latestRelease
 ├── src/
 │   ├── assets/             logo, portrait and dossier screenshots, optimised by Astro
-│   ├── components/         header, footer, circular nav, cards, explorer, diagrams, scan-head hero
+│   ├── components/         header, footer, circular nav, cards, explorer, diagrams, hero mark
 │   ├── data/               content, services, dossiers, projects, about, repos.json
 │   ├── layouts/Base.astro  SEO tags, theme script, page shell
 │   ├── pages/              home, services, work, briefs, about, contact, privacy, robots.txt, 404
@@ -70,7 +69,6 @@ No PHP, no database, no server code. The site builds to plain files in `dist/`.
 │   ├── build-output-guard.test.mjs checks that missing dist/ skips locally and fails in CI
 │   ├── config-links.test.mjs       checks that every entry in links is an https:// URL
 │   ├── repos-snapshot.test.mjs     checks src/data/repos.json shape, order and latestRelease
-│   ├── scan-head-motion.test.mjs   tests the hero rotation, inertia and projection math
 │   └── sync-repos.test.mjs         tests toSnapshot, toRelease and sync() with mocked responses
 ├── astro.config.mjs
 ├── wrangler.jsonc          Cloudflare deployment configuration
@@ -101,7 +99,7 @@ npm test           # content tests in tests/ (node:test, no extra dependencies)
 | Project titles, summaries, categories, featured projects and `agentosStudioTag` | `src/data/projects.ts` |
 | Live products band on `/work/`, "Live right now" list on `/` and "Live work" list in the footer (name, link and each surface's own copy in its `work`, `home` or `footer` field; the home "live deployments" figure is `liveProducts.length`) | `liveProducts` in `src/data/projects.ts`, links in `src/config.ts` |
 | Colours, fonts, spacing | `src/styles/global.css` |
-| Home hero copy and layout, and the scan-head sculpture (geometry, materials, rings, chips, rotation) | `src/pages/index.astro` and `src/components/ScanHead.tsx` plus `src/components/scan-head/` |
+| Home hero copy, layout and the orbiting render | `src/pages/index.astro` and `src/components/HeroMark.astro` |
 | Public site address (sitemap, canonical links, social image) | `SITE_URL` in `astro.config.mjs`, or the `SITE_URL` environment variable at build time |
 
 ### Work, dossiers and live links
