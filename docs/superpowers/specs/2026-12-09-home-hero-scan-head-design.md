@@ -1,8 +1,12 @@
 # Home hero: rotatable scan head
 
 Date: 2026-12-09
-Status: approved, in build
+Status: superseded the same day by the static README render hero after owner review
 Owner: Kone Tshivhinda
+
+Superseded: the three.js sculpture shipped, then the owner asked for the original README render instead. The
+interactive version and its dependency were removed. This document stays as a record of the approach and its
+measurements, not as a description of the current site.
 
 ## Purpose
 
