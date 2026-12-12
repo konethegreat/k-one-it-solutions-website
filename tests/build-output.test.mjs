@@ -23,6 +23,7 @@ const CONFIG = join(ROOT, 'src', 'config.ts');
 const CONTENT = join(ROOT, 'src', 'data', 'content.ts');
 const REPOS = join(ROOT, 'src', 'data', 'repos.json');
 const BRAND = 'K-ONE IT SOLUTIONS';
+const SITE_URL = 'https://k-one-it-solutions-website.erictshivhinda.workers.dev';
 const DOSSIERS = ['agentos-studio', 'vigil', 'sajas', 'clearcut', 'timelex'];
 const DASHES = [
   { char: '\u2014', name: 'em dash (U+2014)' },
@@ -536,4 +537,23 @@ test('/services/ and service detail pages contain only public-repo-backed capabi
   assert.ok(cloudHtml.includes('Cloudflare Workers'), '/services/cloud-devops/ missing Cloudflare Workers');
   const webHtml = readFileSync(pageFile('/services/web-mobile/'), 'utf8');
   assert.ok(webHtml.includes('Tauri'), '/services/web-mobile/ missing Tauri');
+});
+
+test('dist/robots.txt and dist/sitemap-index.xml exist and reference the canonical site URL', { skip: distSkip }, () => {
+  requireDist();
+  const robotsFile = join(DIST, 'robots.txt');
+  assert.ok(existsSync(robotsFile), 'dist/robots.txt is missing');
+  const robots = readFileSync(robotsFile, 'utf8');
+  assert.ok(
+    robots.includes(`Sitemap: ${SITE_URL}/sitemap-index.xml`),
+    `dist/robots.txt does not reference ${SITE_URL}/sitemap-index.xml`,
+  );
+
+  const sitemapFile = join(DIST, 'sitemap-index.xml');
+  assert.ok(existsSync(sitemapFile), 'dist/sitemap-index.xml is missing');
+  const sitemap = readFileSync(sitemapFile, 'utf8');
+  assert.ok(
+    sitemap.includes(`<loc>${SITE_URL}/sitemap-0.xml</loc>`),
+    `dist/sitemap-index.xml does not reference ${SITE_URL}/sitemap-0.xml`,
+  );
 });
