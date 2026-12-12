@@ -1,0 +1,105 @@
+---
+// Written by Kone Tshivhinda & Claude
+import head from '../assets/hero/readme-head.webp';
+---
+
+<div class="hero-mark relative mx-auto w-full max-w-[600px]">
+  <svg
+    viewBox="0 0 720 720"
+    class="h-auto w-full overflow-visible"
+    role="img"
+    aria-label="K-ONE glass circuit-head mark in chrome, violet and pink, with two dashed orbit rings and two travelling lights."
+  >
+    <defs>
+      <radialGradient id="heroHeadFade" cx="50%" cy="50%" r="50%">
+        <stop offset="0.55" stop-color="#ffffff" />
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+      <mask id="heroHeadMask" maskUnits="userSpaceOnUse" x="40" y="40" width="640" height="640">
+        <rect x="40" y="40" width="640" height="640" fill="url(#heroHeadFade)" />
+      </mask>
+      <filter id="heroSatGlow" x="-200%" y="-200%" width="500%" height="500%">
+        <feGaussianBlur stdDeviation="4" result="b" />
+        <feMerge>
+          <feMergeNode in="b" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+
+    <g mask="url(#heroHeadMask)">
+      <image href={head.src} x="40" y="40" width="640" height="640" preserveAspectRatio="xMidYMid meet" />
+    </g>
+
+    <g fill="none">
+      <ellipse
+        class="hero-ring hero-ring-a"
+        cx="360"
+        cy="360"
+        rx="330"
+        ry="150"
+        stroke="#8b7bff"
+        stroke-opacity="0.45"
+        stroke-width="1.2"
+        stroke-dasharray="3 10"
+      />
+      <ellipse
+        class="hero-ring hero-ring-b"
+        cx="360"
+        cy="360"
+        rx="360"
+        ry="166"
+        stroke="#2b4eff"
+        stroke-opacity="0.3"
+        stroke-width="1"
+        stroke-dasharray="2 14"
+      />
+    </g>
+
+    <g class="hero-satellites" filter="url(#heroSatGlow)">
+      <circle r="4" fill="#c6f24e">
+        <animateMotion
+          dur="26s"
+          repeatCount="indefinite"
+          path="M 30,360 A 330,150 0 1,0 690,360 A 330,150 0 1,0 30,360"
+        />
+        <animate attributeName="opacity" values="0.9;1;0.9" dur="3s" repeatCount="indefinite" />
+      </circle>
+      <circle r="3" fill="#ff5fa2">
+        <animateMotion
+          dur="34s"
+          repeatCount="indefinite"
+          begin="-11s"
+          path="M 0,360 A 360,166 0 1,0 720,360 A 360,166 0 1,0 0,360"
+        />
+      </circle>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hero-ring-a {
+    animation: hero-dash-a 22s linear infinite;
+  }
+  .hero-ring-b {
+    animation: hero-dash-b 30s linear infinite;
+  }
+  @keyframes hero-dash-a {
+    to {
+      stroke-dashoffset: -260;
+    }
+  }
+  @keyframes hero-dash-b {
+    to {
+      stroke-dashoffset: 320;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-ring {
+      animation: none;
+    }
+    .hero-satellites {
+      display: none;
+    }
+  }
+</style>
