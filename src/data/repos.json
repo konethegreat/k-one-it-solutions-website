@@ -26,10 +26,10 @@
     "fork": false,
     "license": "MIT",
     "latestRelease": {
-      "tag": "v2.11.0",
-      "name": "AgentOS Studio v2.11.0",
-      "publishedAt": "2026-12-07T18:39:47Z",
-      "url": "https://github.com/konethegreat/agentos-studio/releases/tag/v2.11.0"
+      "tag": "v2.13.1",
+      "name": "AgentOS Studio v2.13.1",
+      "publishedAt": "2026-12-12T10:13:47Z",
+      "url": "https://github.com/konethegreat/agentos-studio/releases/tag/v2.13.1"
     }
   },
   {
@@ -274,7 +274,7 @@
   {
     "name": "reservoir",
     "description": "Free, open, community-grown memory of South African culture: plants, practices, languages — with community-controlled consent and a mission-native AI.",
-    "language": null,
+    "language": "Rust",
     "topics": [
       "african-languages",
       "ai-for-good",
@@ -324,6 +324,23 @@
     "homepage": null,
     "fork": false,
     "license": null
+  },
+  {
+    "name": "sow-auto-parry",
+    "description": "Standalone Rust DLL mod for Middle-earth: Shadow of War adding Auto Perfect Parry (Fatal Counter) and Auto Dodge via native game-thread input events",
+    "language": "Rust",
+    "topics": [
+      "directx11",
+      "game-mod",
+      "imgui",
+      "nexusmods",
+      "reverse-engineering",
+      "rust",
+      "shadow-of-war"
+    ],
+    "homepage": "https://www.nexusmods.com/middleearthshadowofwar/mods/312",
+    "fork": false,
+    "license": "MIT"
   },
   {
     "name": "systems-project-management-",
