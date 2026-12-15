@@ -305,11 +305,11 @@ test('AgentOS Studio pages show latestRelease.tag from src/data/repos.json and n
   }
 });
 
-// The AgentOS Studio facts checked against its README and release notes: 24 hub tools, the MIT
+// The AgentOS Studio facts checked against its README and release notes: 26 hub tools, the MIT
 // licence, the installer formats of the release, the download site, and the Rust test count, which
 // may appear only next to the date it was measured.
 const AGENTOS_FACTS = [
-  '24 over JSON-RPC 2.0',
+  '26 over JSON-RPC 2.0',
   'Source and installers are public under the MIT licence.',
   'Installers for Windows (NSIS and MSI), macOS (Apple Silicon and Intel DMG) and Linux (AppImage, deb and rpm) are on GitHub Releases.',
   'https://agentos-studio-website.erictshivhinda.workers.dev sends each platform to its installer on the latest GitHub release.',
@@ -370,6 +370,22 @@ test('/work/ shows Reservoir and Animation and Game Studio with their live links
   ]) {
     assert.ok(html.includes(`>${escapeHtml(title)}</h3>`), `/work/ does not show ${title}`);
     assert.ok(html.includes(`href="${escapeHtml(liveUrl)}"`), `/work/ does not link ${title} to ${liveUrl}`);
+  }
+});
+
+test('/work/ shows Auto Perfect Parry & Auto Dodge with its Nexus Mods link', { skip: distSkip }, () => {
+  requireDist();
+  const html = readFileSync(pageFile('/work/'), 'utf8');
+  assert.ok(
+    html.includes(`>${escapeHtml('Auto Perfect Parry & Auto Dodge')}</h3>`),
+    '/work/ does not show Auto Perfect Parry & Auto Dodge',
+  );
+  assert.ok(
+    html.includes('href="https://www.nexusmods.com/middleearthshadowofwar/mods/312"'),
+    '/work/ does not link Auto Perfect Parry & Auto Dodge to Nexus Mods',
+  );
+  for (const expected of ['Nexus Mods #312', 'DX11 ImGui or headless']) {
+    assert.ok(html.includes(expected), `/work/ missing sow-auto-parry highlight: ${expected}`);
   }
 });
 

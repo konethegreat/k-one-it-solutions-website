@@ -62,7 +62,7 @@ const curated: Record<string, Curated> = {
     status: 'public',
     featured: 0,
     tech: ['Rust', 'Tauri', 'React', 'SQLite', 'MCP'],
-    highlights: [agentosStudioTag, '24 hub tools', 'MIT'],
+    highlights: [agentosStudioTag, '26 hub tools', 'MIT'],
   },
   Vigil: {
     title: 'Vigil',
@@ -246,6 +246,16 @@ const curated: Record<string, Curated> = {
     liveUrl: 'https://konethegreat.github.io/reservoir/',
     tech: [],
     highlights: ['Planning / pre-alpha', 'Docs live', 'Apache-2.0'],
+  },
+  'sow-auto-parry': {
+    title: 'Auto Perfect Parry & Auto Dodge',
+    summary:
+      'Standalone Rust DLL plugin for Middle-earth: Shadow of War (Steam v1.21) that hooks StartCounterPrompt and dispatches native game-thread input events for Auto Perfect Parry and Auto Dodge, with a DX11 ImGui overlay and headless TOML mode.',
+    category: 'Tools & DevOps',
+    status: 'public',
+    liveUrl: 'https://www.nexusmods.com/middleearthshadowofwar/mods/312',
+    tech: ['Rust', 'DirectX 11', 'Dear ImGui', 'TOML', 'GitHub Actions'],
+    highlights: ['Nexus Mods #312', 'DX11 ImGui or headless', 'MIT'],
   },
 };
 
